@@ -15,11 +15,14 @@
 
 You are likely running in a sandbox.
 
-- To run a command outside the sandbox, use `elevator request [--cwd <dir>] --reason "<why>" -- <command> [args...]`.
-  - Then ask the user for the 4-digit code and run `elevator exec <id> <code>`.
+- To run a command outside the sandbox, use `elevator request --wait [--cwd <dir>] --reason "<why>" -- <command> [args...]`.
+  - The command runs in the current directory, or in `--cwd` if given. Prefer using `--cwd` over `cd` or `git -C`.
+  - It waits for the user to approve it, then prints the `elevator exec <id> <code>` command to run it.
+  - Run the request in the background if you can, so the user can keep talking to you while it waits.
+  - If the user gives you a 4-digit code instead, or the wait gets interrupted, run `elevator exec <id> <code>` (ask the user for the code if needed).
   - If you no longer need a pending request, run `elevator cancel <id>`.
   - The command runs without a shell; wrap it in `sh -c '...'` only if you need shell features.
-  - Prefer using `--cwd` over `cd` or `git -C`.
+  - Avoid using custom shell scripts and prefer individual explicit commands. Use scripts if the request is complex or requires more than 3 commands.
 - If a binary is missing or you need access that elevator can't give, ask the user to grant it.
   - Exception: install gh extensions without asking, but tell the user.
 
